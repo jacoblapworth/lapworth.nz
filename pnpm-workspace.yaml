@@ -134,7 +134,7 @@ catalog:
   vitest: 5.0.4
   wrangler: 4.150.0
   zod: 4.6.7
-  turbo: ^2.11.8
+  turbo: ^2.11.10
 
 linkWorkspacePackages: true
 
