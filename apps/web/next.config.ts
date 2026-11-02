@@ -7,6 +7,9 @@ import { withNextVideo } from 'next-video/process'
 
 const config: NextConfig = {
   cacheComponents: true,
+  experimental: {
+    agentUpgrade: 'security',
+  },
   images: {
     contentDispositionType: 'attachment',
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
