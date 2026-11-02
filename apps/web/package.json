@@ -82,7 +82,6 @@
     "@storybook/addon-links": "catalog:",
     "@storybook/addon-themes": "catalog:",
     "@storybook/addon-vitest": "catalog:",
-    "@storybook/nextjs": "catalog:",
     "@storybook/nextjs-vite": "catalog:",
     "@testing-library/cypress": "catalog:",
     "@total-typescript/ts-reset": "catalog:",
@@ -107,7 +106,8 @@
     "typescript": "catalog:",
     "unified": "catalog:",
     "unist": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "vite": "catalog:"
   },
   "name": "web",
   "private": true,
