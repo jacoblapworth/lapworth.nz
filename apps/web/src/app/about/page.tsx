@@ -1,7 +1,4 @@
-'use cache'
-
 import type { Metadata } from 'next'
-import { cacheLife } from 'next/cache'
 import NextImage from 'next/image'
 import { Suspense } from 'react'
 import { Link } from '@/components/link'
@@ -19,8 +16,7 @@ export const metadata: Metadata = {
   title: 'Lead product designer and design engineer',
 }
 
-export default async function Page() {
-  cacheLife('max')
+export default function Page() {
   return (
     <>
       <VStack alignItems="start" gap="xl" maxWidth="1000px" paddingBlock="2xl">

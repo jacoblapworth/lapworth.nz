@@ -1,11 +1,13 @@
+import { connection } from 'next/server'
 import { getMusicWithThumbnails } from '@/app/about/apple-music'
 import { Carousel } from '@/components/carousel'
 import { CarouselItem } from './carousel-item'
 
 export async function HeavyRotation() {
+  await connection()
   const music = await getMusicWithThumbnails()
 
-  if (!music) {
+  if (!music?.length) {
     return null
   }
 

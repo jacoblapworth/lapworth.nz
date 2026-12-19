@@ -49,7 +49,7 @@ export const OkuBook = z.object({
   language: z.string(),
   pageCount: z.number(),
   publishedDate: z.coerce.date(),
-  purchaseLinks: z.array(OkuPurchaseLink),
+  purchaseLinks: z.array(OkuPurchaseLink).default([]),
   ratings: z.array(OkuRating),
   slug: z.string(),
   subtitle: z.string().nullish().default(''),
