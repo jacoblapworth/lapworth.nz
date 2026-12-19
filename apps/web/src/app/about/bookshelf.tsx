@@ -1,11 +1,16 @@
+import { connection } from 'next/server'
 import { Carousel } from '@/components/carousel'
 import { CarouselItem } from './carousel-item'
 import { getReadingWithThumbnails } from './oku'
 
 export async function Bookshelf() {
-  const books = await getReadingWithThumbnails()
+  await connection()
+  const books = await getReadingWithThumbnails().catch((error) => {
+    console.error('Failed to load the Oku bookshelf:', error)
+    return []
+  })
 
-  if (!books) {
+  if (books.length === 0) {
     return null
   }
 

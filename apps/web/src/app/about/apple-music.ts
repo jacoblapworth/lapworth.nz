@@ -49,7 +49,7 @@ export type MusicKitArtwork = z.infer<typeof MusicKitArtwork>
 
 export const MusicKitAttributes = z.object({
   artistName: z.string().optional(),
-  artwork: MusicKitArtwork,
+  artwork: MusicKitArtwork.nullish(),
   canEdit: z.boolean().default(false),
   dateAdded: z.coerce.date().optional(),
   hasCatalog: z.boolean().default(false),
@@ -140,7 +140,10 @@ export async function getMusic(endpoint: MusicEndpoint) {
 }
 
 async function getMusicWithThumbnail(item: MusicKitResource) {
-  const src = formatArtworkUrl(item.attributes.artwork, 128 * 2)
+  const { artwork } = item.attributes
+  if (!artwork) return null
+
+  const src = formatArtworkUrl(artwork, 128 * 2)
   const thumbnail = await getImageMetadata(src)
 
   return {
@@ -157,7 +160,7 @@ export async function getMusicWithThumbnails() {
     const response = await getMusic(MusicEndpoint.RECENT)
     const music = await Promise.all(response.map(getMusicWithThumbnail))
 
-    return music
+    return music.filter((item) => item !== null)
   } catch (error) {
     captureException(error)
     console.error(error)

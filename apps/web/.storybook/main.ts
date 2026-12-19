@@ -1,6 +1,7 @@
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineMain } from '@storybook/nextjs-vite/node'
+import { mergeConfig } from 'vite'
 
 /**
  * This function is used to resolve the absolute path of a package.
@@ -24,4 +25,28 @@ export default defineMain({
     options: {},
   },
   stories: ['../src/**/*.stories.@(ts|tsx)'],
+  viteFinal(config) {
+    return mergeConfig(config, {
+      resolve: {
+        alias: [
+          {
+            find: '@/public',
+            replacement: fileURLToPath(new URL('../public', import.meta.url)),
+          },
+          {
+            find: '@/storybook',
+            replacement: fileURLToPath(new URL('.', import.meta.url)),
+          },
+          {
+            find: '@/styled',
+            replacement: fileURLToPath(new URL('../.styled', import.meta.url)),
+          },
+          {
+            find: '@',
+            replacement: fileURLToPath(new URL('../src', import.meta.url)),
+          },
+        ],
+      },
+    })
+  },
 })
